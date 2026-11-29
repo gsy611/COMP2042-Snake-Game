@@ -64,9 +64,9 @@ gamePane.getChildren().addAll(
 );
 
 gamePane.setPadding(new Insets(20));
-gamePane.setAlignment(gameView.gameOverLabel, Pos.CENTER);
-gamePane.setAlignment(gameView.gameWonLabel, Pos.TOP_CENTER);
-gamePane.setAlignment(scoreBox, Pos.TOP_RIGHT);
+StackPane.setAlignment(gameView.gameOverLabel, Pos.CENTER);
+StackPane.setAlignment(gameView.gameWonLabel, Pos.TOP_CENTER);
+StackPane.setAlignment(scoreBox, Pos.TOP_RIGHT);
     }
 
     public ViewManager getViewManager() {
