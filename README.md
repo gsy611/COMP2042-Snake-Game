@@ -3,7 +3,6 @@
 ## 1. Project Overview
 
 Advanced Snake Game is a Java-based desktop game developed using JavaFX. The project extends the traditional Snake Game with additional gameplay features, improved code structure, and persistent high-score tracking.
-
 This project focuses on software maintenance, code refactoring, bug fixing, testing, and feature enhancement.
 
 ## 2. Technologies Used
@@ -42,6 +41,8 @@ CW2026/
 │   ├── main/
 │   │   ├── java/com/comp2042/
 │   │   │   ├── Main.java
+|   |   |   ├── MainMenuController.java
+|   |   |   ├── ViewManager.java
 │   │   │   ├── Game.java
 │   │   │   ├── GameController.java
 │   │   │   ├── GameView.java
@@ -63,7 +64,11 @@ CW2026/
 ├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
-└── README.md
+├── README.md
+└── .mvn/
+     ├── maven-wrapper.jar
+     ├── maven-wrapper.properties
+     └── MavenWrapperDownloader.java
 ```
 
 ## 5. Requirements
