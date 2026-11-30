@@ -6,17 +6,47 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * The obstacle cells on the grid. Touching one kills the snake; at most 50 can exist at a time.
+ */
 public class Obstacle {
+    /**
+     * Drawing colour of the obstacles.
+     */
     private Color color = Color.BLACK;
+    /**
+     * Occupied cells.
+     */
     private ArrayList<Point> obstacles = new ArrayList<>();
+    /**
+     * Grid width in cells.
+     */
     private int x;
+    /**
+     * Grid height in cells.
+     */
     private int y;
 
+    /**
+     * Creates an empty obstacle set.
+     *
+     * @param x grid width in cells
+     * @param y grid height in cells
+     */
     public Obstacle(int x, int y) {
        this.x = x;
        this.y = y;
     }
 
+/**
+ * Adds up to {@code amount} obstacles on random free cells, i.e. not on the snake, the coin or an
+ * existing obstacle. The total never exceeds 50.
+ *
+ * @param snek   the snake
+ * @param coin   the current coin
+ * @param amount requested number of obstacles
+ * @return number of obstacles actually added (0 if the limit is reached or no cell is free)
+ */
 public int newObstacles(Snake snek, Coin coin, int amount) {
 
     // Do not generate more than 50 obstacles
@@ -67,10 +97,20 @@ public int newObstacles(Snake snek, Coin coin, int amount) {
 }
 
     
+    /**
+     * Returns the drawing colour.
+     *
+     * @return obstacle colour
+     */
     public Color getColor() {
         return color;
     }
 
+    /**
+     * Returns the obstacle cells.
+     *
+     * @return a copy of the occupied cells
+     */
     public ArrayList<Point> getObstacles() {
         ArrayList<Point> copy = new ArrayList<>();
 
@@ -81,13 +121,27 @@ public int newObstacles(Snake snek, Coin coin, int amount) {
         return copy;
     }
 
+    /**
+     * Removes all obstacles.
+     */
     public void reset() {
         obstacles.clear();
     }
+    /**
+     * Checks whether a cell holds an obstacle.
+     *
+     * @param point cell to test
+     * @return {@code true} if the cell is an obstacle
+     */
     public boolean contains(Point point) {
         return obstacles.contains(point);
     }
 
+    /**
+     * Checks whether there are no obstacles.
+     *
+     * @return {@code true} if the grid has no obstacles
+     */
     public boolean isEmpty() {
         return obstacles.isEmpty();
     }

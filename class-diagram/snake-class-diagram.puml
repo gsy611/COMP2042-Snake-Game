@@ -1,0 +1,304 @@
+@startuml
+title Advanced Snake Game - Class Diagram (package com.comp2042)
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam classFontStyle bold
+skinparam classBackgroundColor #FEFEFE
+skinparam classBorderColor #333333
+skinparam arrowColor #333333
+skinparam ranksep 90
+skinparam nodesep 60
+hide empty members
+
+class "javafx.application.Application" as Application <<JavaFX>> #EEEEEE
+
+class Main {
+  {static} -viewManager : ViewManager
+  --
+  +start(primaryStage : Stage) : void
+  {static} +main(args : String[]) : void
+  {static} +getViewManager() : ViewManager
+}
+
+class ViewManager {
+  -primaryStage : Stage
+  -root : AnchorPane
+  -gameStage : Stage
+  -snakeLogo : Image
+  --
+  +ViewManager()
+  +initalizeMainMenu() : void
+  +getPrimaryStage() : Stage
+  +initGameStage() : void
+  +getGameStage() : Stage
+}
+
+class MainMenuController {
+  {static} -X_VALUE : int
+  {static} -Y_VALUE : int
+  {static} -POWER_UP : boolean
+  {static} -DIFFICULTY : char
+  -gameScene : Scene
+  -viewManager : ViewManager
+  --
+  +handleStart() : void
+  -launchSnake(gameStage : Stage) : void
+  +getViewManager() : ViewManager
+  {static} +getxValue() : int
+  {static} +getyValue() : int
+}
+
+class GameController {
+  -snek : Snake
+  -coin : Coin
+  -gameView : GameView
+  -game : Game
+  -stage : Stage
+  -obstacle : Obstacle
+  -highScoreManager : HighScoreManager
+  -key : KeyCode
+  -lastKey : KeyCode
+  -keyPressed : boolean
+  -paused : boolean
+  -animation : Timeline
+  --
+  +GameController(snek : Snake, coin : Coin, game : Game, gameView : GameView, obstacle : Obstacle, stage : Stage)
+  -updateGame() : void
+  -moveSnake() : void
+  -updateGameView() : void
+  -stopAnimation() : void
+  +handle(event : KeyEvent) : void
+  -handleDirectionKey(code : KeyCode) : void
+  -pauseGame() : void
+  -changeScreenSize(fullscreen : boolean) : void
+  -returnToMainMenu() : void
+  -valKey(key : KeyCode) : boolean
+  -reset() : void
+  -powerCoin() : void
+  -updateHighScore() : void
+  -newCoin() : void
+  -createCoin() : Coin
+  -createNormalCoin() : Coin
+}
+
+class GameView {
+  +gridCanvas : Canvas
+  +gc : GraphicsContext
+  +gameOverLabel : Label
+  +gameWonLabel : Label
+  +scoreLabel : Label
+  +highScoreLabel : Label
+  -gameOverVis : boolean
+  -gameWonVis : boolean
+  -game : Game
+  -initX : double
+  -initY : double
+  -fullScale : double
+  -fullsize : boolean
+  -turnArray : int[][]
+  --
+  +GameView(game : Game)
+  +makeScene(scene : Scene, snek : Snake, coin : Coin) : void
+  +scaleToFullscreen(fullScreen : boolean, primaryStage : Stage, obstacle : Obstacle, snek : Snake, coin : Coin) : void
+  +drawGrid(coin : Coin, snek : Snake, obstacle : Obstacle, gc : GraphicsContext) : void
+  -drawGrid(coin : Coin, snek : Snake, gc : GraphicsContext) : void
+  -drawGridInternal(coin : Coin, snek : Snake, obstacle : Obstacle, gc : GraphicsContext) : void
+  -drawHead(snek : Snake) : void
+  -drawBody(snek : Snake, point : Point, index : int) : void
+  +turnDir(snek : Snake, previousDirection : KeyCode, currentDirection : KeyCode) : void
+  +resetTurnArray() : void
+  +gameOver(snek : Snake) : void
+  +gameWon() : void
+  +updateScoreLabel() : void
+  +updateHighScoreLabel(highScore : int) : void
+  +updateFontSize(fullscreen : boolean) : void
+}
+
+class Game {
+  -color : Color
+  -width : int
+  -height : int
+  -score : int
+  -maxScore : int
+  -multiplier : double
+  -scorePoints : int
+  -speed : double
+  -powerUp : boolean
+  -noBorder : boolean
+  --
+  +Game(x : int, y : int, powerUp : boolean, difficulty : char)
+  +gameWon() : boolean
+  +incScore() : void
+  +decMaxScore(amount : int) : void
+  +getWidth() : int
+  +getHeight() : int
+  +resetScore() : void
+  +getColor() : Color
+  +getMultiplier() : double
+  +addPoints(n : int) : void
+  +getScorePoints() : int
+  +isPowerUp() : boolean
+  +getSpeed() : double
+  +isNoBorder() : boolean
+  +finishGame() : void
+}
+
+class Snake {
+  -headColor : Color
+  -bodyColor : Color
+  -dead : boolean
+  -head : Point
+  -body : ArrayList<Point>
+  -gx : int
+  -gy : int
+  -ignoreBorders : boolean
+  -noBorder : boolean
+  -obstacle : Obstacle
+  -imgInputHead : Image
+  -imageHead : ImageView
+  -imgInputBody : Image
+  -imageBody : ImageView
+  -imgInputTurn : Image
+  -imageTurn : ImageView
+  -imgInputTail : Image
+  -imageTail : ImageView
+  -snakeDir : int
+  --
+  +Snake(x : int, y : int, noBorder : boolean, obstacle : Obstacle)
+  +move(dir : char) : void
+  +getBodyDir(bodyCount : int) : int
+  +ateCoin(coin : Coin) : boolean
+  -borderControl() : boolean
+  +hitSelf() : boolean
+  +getBody() : ArrayList<Point>
+  +getHead() : Point
+  +getHeadColor() : Color
+  +getBodyColor() : Color
+  +getDead() : boolean
+  +ignoreBorders(ign : boolean) : void
+  +getImageViewHead() : ImageView
+  +getImageViewBody() : ImageView
+  +getImageViewTurn() : ImageView
+  +getSnakeDir() : int
+  +getImageViewTail() : ImageView
+}
+
+class Coin {
+  -pos : Point
+  -image : Image
+  --
+  {static} -isPositionAvailable(candidate : Point, snek : Snake, obstacle : Obstacle) : boolean
+  {static} +hasAvailablePosition(x : int, y : int, snek : Snake, obstacle : Obstacle) : boolean
+  +Coin(x : int, y : int, snek : Snake, obstacle : Obstacle)
+  #Coin(x : int, y : int, snek : Snake, obstacle : Obstacle, imagePath : String)
+  +getPos() : Point
+  +getPoints() : int
+  +applyEffect(game : Game, snek : Snake, obstacle : Obstacle) : double
+  +getImage() : Image
+}
+
+class GoldCoin {
+  +GoldCoin(x : int, y : int, snek : Snake, obstacle : Obstacle)
+  +getPoints() : int
+}
+
+class SilverCoin {
+  +SilverCoin(x : int, y : int, snek : Snake, obstacle : Obstacle)
+  +applyEffect(game : Game, snek : Snake, obstacle : Obstacle) : double
+}
+
+class BlueCoin {
+  +BlueCoin(x : int, y : int, snek : Snake, obstacle : Obstacle)
+  +applyEffect(game : Game, snek : Snake, obstacle : Obstacle) : double
+}
+
+class RainbowCoin {
+  +RainbowCoin(x : int, y : int, snek : Snake, obstacle : Obstacle)
+  +getSpeedBonus() : double
+  +applyEffect(game : Game, snek : Snake, obstacle : Obstacle) : double
+}
+
+class Obstacle {
+  -color : Color
+  -obstacles : ArrayList<Point>
+  -x : int
+  -y : int
+  --
+  +Obstacle(x : int, y : int)
+  +newObstacles(snek : Snake, coin : Coin, amount : int) : int
+  +getColor() : Color
+  +getObstacles() : ArrayList<Point>
+  +reset() : void
+  +contains(point : Point) : boolean
+  +isEmpty() : boolean
+}
+
+class HighScoreManager {
+  -filePath : Path
+  --
+  +HighScoreManager()
+  +HighScoreManager(filePath : Path)
+  +loadHighScore() : int
+  +updateHighScore(score : int) : boolean
+}
+
+' ---- inheritance ----
+Application <|-- Main
+Coin <|-- GoldCoin
+Coin <|-- SilverCoin
+Coin <|-- BlueCoin
+Coin <|-- RainbowCoin
+
+' ---- associations / composition (fields) ----
+Main "1" *--> "1" ViewManager : viewManager {static}
+MainMenuController "1" --> "1" ViewManager : viewManager
+GameController "1" *--> "1" HighScoreManager : highScoreManager
+GameController "1" o--> "1" Snake : snek
+GameController "1" o--> "1" Coin : coin
+GameController "1" o--> "1" Game : game
+GameController "1" o--> "1" GameView : gameView
+GameController "1" o--> "1" Obstacle : obstacle
+GameView "1" --> "1" Game : game
+Snake "1" --> "1" Obstacle : obstacle
+
+' ---- dependencies (creates / uses) ----
+MainMenuController ..> Game
+MainMenuController ..> Obstacle
+MainMenuController ..> Snake
+MainMenuController ..> Coin
+MainMenuController ..> GameView
+MainMenuController ..> GameController
+MainMenuController ..> HighScoreManager
+MainMenuController ..> Main
+GameController ..> GoldCoin
+GameController ..> SilverCoin
+GameController ..> BlueCoin
+GameController ..> RainbowCoin
+GameController ..> MainMenuController
+GameView ..> Snake
+GameView ..> Coin
+GameView ..> Obstacle
+GameView ..> MainMenuController
+Snake ..> Coin
+Obstacle ..> Snake
+Obstacle ..> Coin
+Coin ..> Snake
+Coin ..> Obstacle
+Coin ..> Game
+
+legend bottom right
+  Solid, hollow triangle: inheritance
+  Solid, filled diamond: composition (owner creates the part)
+  Solid, open diamond: aggregation (field reference)
+  Solid, open arrow: association (field reference)
+  Dashed arrow: dependency (creates / uses)
+endlegend
+
+note bottom of MainMenuController
+  FXML controller of MainMenu.fxml
+  (fx:controller="com.comp2042.MainMenuController")
+end note
+
+@enduml
