@@ -8,7 +8,7 @@ This project focuses on software maintenance, code refactoring, bug fixing, test
 ## 2. Technologies Used
 
 - **Java 21** – Main programming language
-- **JavaFX 21** – Graphical user interface
+- **JavaFX 21.0.2** – Graphical user interface
 - **Maven** – Project build and dependency management
 - **JUnit 5** – Unit testing
 - **Git and GitHub** – Version control and collaboration
@@ -33,7 +33,18 @@ This project focuses on software maintenance, code refactoring, bug fixing, test
 - Loads the saved high score when a new game starts.
 - Updates the displayed record when a new high score is achieved.
 
-## 4. Project Structure
+## 4. Code Improvements
+
+The project includes several code maintenance and refactoring improvements:
+
+- **Code Refactoring** – Improved code encapsulation and simplified game controller logic.
+- **Polymorphism** – Used polymorphism to handle different coin types and their scoring effects.
+- **Centralised Resource Management** – Centralised coin image management to reduce duplicated code.
+- **Bug Fixes** – Fixed issues involving coin generation, obstacle spawning, snake movement, and game reset behaviour.
+- **Persistent Data Storage** – Implemented local high-score storage to retain player records between game sessions.
+- **Unit Testing** – Added JUnit 5 tests to verify game logic, obstacle behaviour, and high-score management.
+
+## 5. Project Structure
 
 ```text
 CW2026/
@@ -71,13 +82,13 @@ CW2026/
      └── MavenWrapperDownloader.java
 ```
 
-## 5. Requirements
+## 6. Requirements
 
 - Java Development Kit (JDK) 21
 - Maven (or use the included Maven Wrapper)
 - A graphical environment that supports JavaFX
 
-## 6. How to Run
+## 7. How to Run
 
 Clone the repository:
 
@@ -104,7 +115,7 @@ On Windows, use:
 mvnw.cmd javafx:run
 ```
 
-## 7. Running Tests
+## 8. Running Tests
 
 Run the unit tests with:
 
@@ -118,7 +129,7 @@ On Linux systems without a graphical display, JavaFX tests may require a virtual
 xvfb-run -a ./mvnw clean test
 ```
 
-## 8. High Score Storage
+## 9. High Score Storage
 
 The high score is stored locally at:
 
@@ -128,7 +139,7 @@ The high score is stored locally at:
 
 The saved record is maintained between game sessions and is not reset when starting a new game.
 
-## 9. Testing
+## 10. Testing
 
 The project includes JUnit 5 tests for:
 
