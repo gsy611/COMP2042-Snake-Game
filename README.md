@@ -1,59 +1,119 @@
 # Advanced Snake Game
 
-## 1. Project Overview
+A JavaFX desktop Snake game developed for COMP2042. The project extends the classic game with special coins, obstacles, difficulty settings and a persistent high score. The coursework focus is software maintenance: **bug fixing, refactoring, testing and documentation**.
 
-Advanced Snake Game is a Java-based desktop game developed using JavaFX. The project extends the traditional Snake Game with additional gameplay features, improved code structure, and persistent high-score tracking.
-This project focuses on software maintenance, code refactoring, bug fixing, testing, and feature enhancement.
+## Contents
 
-## 2. Technologies Used
+1. [Key Changes](#1-key-changes)
+2. [Features](#2-features)
+3. [Documentation](#3-documentation)
+4. [Project Structure](#4-project-structure)
+5. [Requirements](#5-requirements)
+6. [How to Run](#6-how-to-run)
+7. [Controls](#7-controls)
+8. [Testing](#8-testing)
+9. [High Score Storage](#9-high-score-storage)
 
-- **Java 21** – Main programming language
-- **JavaFX 21.0.2** – Graphical user interface
-- **Maven** – Project build and dependency management
-- **JUnit 5** – Unit testing
-- **Git and GitHub** – Version control and collaboration
+---
 
-## 3. Features
+## 1. Key Changes
 
-### Gameplay
-- Control the snake using keyboard arrow keys.
-- Collect coins to increase the score.
-- Avoid obstacles and collisions.
-- Game-over and game-won conditions.
-- Pause and resume gameplay.
+### 1.1 Bug fixes
 
-### Coin System
-- Different coin types with different scoring effects.
-- Gold, Rainbow, Blue, and Silver coins.
-- Polymorphism is used to manage coin-specific effects.
+| Area | Problem in the original code | Fix |
+|---|---|---|
+| Rainbow coin | Shared random value `1` with the gold coin, so it **never spawned** | Gets its own value (`ran == 2`) |
+| Obstacle placement | X coordinate was `nextInt(x) + 1`, so obstacles could fall **outside the grid** and never appear in column 0 | Coordinates now use `nextInt(x)` |
+| Obstacle placement | New obstacles could land on **existing obstacles** | Occupied cells are excluded |
+| Obstacle generation | Random retry loop could **run forever** on a nearly full grid; the 50-obstacle limit was off by one | Picks from a list of free cells; total capped at 50 (`>= 50`); `newObstacles` returns the number actually added |
+| Coin generation | Random retry loop could **hang** when no cell was free | Picks from free cells; `Coin.hasAvailablePosition(...)` is checked first, and the game ends as won when the board is full |
+| Silver coin | Win target reduced by `amount - 1`, so the **win condition was wrong** | Reduced by exactly the number of obstacles added |
+| Reset | Win target was **not reset** between games | `resetScore()` restores `maxScore` |
+| Reset | New snake and coin were created **before obstacles were cleared**, so they could spawn on old obstacles | Obstacles are cleared first |
+| Controls | Pressing **DOWN while moving UP** reversed the snake (faulty direction check) | Each direction rejects only its opposite |
+| Pause / game over | Pause and end-of-game handling stopped the loop inconsistently | Added a `paused` flag and a single `stopAnimation()` |
 
-### High Score System
-- Automatically tracks the highest score achieved.
-- Saves the high score locally between game sessions.
-- Loads the saved high score when a new game starts.
-- Updates the displayed record when a new high score is achieved.
+### 1.2 Refactoring
 
-## 4. Code Improvements
+| Change | Details |
+|---|---|
+| **Polymorphism for coins** | The `instanceof` chain in `GameController` was replaced by `Coin.applyEffect(...)`, overridden in `SilverCoin`, `BlueCoin` and `RainbowCoin`. It returns a speed bonus, so adding a coin type no longer touches the controller. |
+| **Centralised coin images** | Each coin used to load and expose its own image. The image path is now passed to a `protected Coin(...)` constructor, and `getImage()` and `getPoints()` live in one place. |
+| **Encapsulation** | The `public static` direction fields in `GameController` are now `private`. `Obstacle.getObstacles()` and `Snake.getBody()` return copies, so callers cannot modify internal state. |
+| **Simpler `GameController`** | Long methods were split into small ones (`handleDirectionKey`, `pauseGame`, `changeScreenSize`, `powerCoin`, `createCoin`, `newCoin`, `reset`). Unused code was removed. |
+| **Shared helpers** | The duplicated "is this cell free?" check became `Coin.isPositionAvailable(...)`. `GameView.turnDir` now takes the previous and current direction explicitly. |
+| **Build alignment** | JavaFX is pinned to **21.0.2** to match Java 21 (it was 25.0.1). |
 
-The project includes several code maintenance and refactoring improvements:
+### 1.3 New feature: persistent high score
 
-- **Code Refactoring** – Improved code encapsulation and simplified game controller logic.
-- **Polymorphism** – Used polymorphism to handle different coin types and their scoring effects.
-- **Centralised Resource Management** – Centralised coin image management to reduce duplicated code.
-- **Bug Fixes** – Fixed issues involving coin generation, obstacle spawning, snake movement, and game reset behaviour.
-- **Persistent Data Storage** – Implemented local high-score storage to retain player records between game sessions.
-- **Unit Testing** – Added JUnit 5 tests to verify game logic, obstacle behaviour, and high-score management.
+- New class `HighScoreManager` saves the best score to `~/.advanced-snake/highscore.txt`.
+- The record is loaded when the game starts and shown in a new "High Score" label.
+- It updates immediately when beaten, and survives restarts (`TAB`) and new sessions.
+- A missing or corrupt file is treated as 0, and I/O errors do not crash the game.
 
-## 5. Project Structure
+### 1.4 Testing
+
+23 JUnit 5 tests were added (none existed before):
+
+| Test class | Tests | Covers |
+|---|---|---|
+| `GameTest` | 6 | Initial score, adding and resetting points, win condition, difficulty settings, cell size |
+| `ObstacleTest` | 9 | Obstacle count and 50-obstacle limit, no overlapping or duplicate obstacles, reset, coin placement (inside grid, not on snake or obstacles) |
+| `HighScoreManagerTest` | 8 | Missing or invalid file returns 0, saving, update only when higher, persistence across manager instances, negative score rejected |
+
+### 1.5 Documentation
+
+- Javadoc comments on every class, constructor, method and key field.
+- A UML class diagram generated from the final code (see [Documentation](#3-documentation)).
+
+---
+
+## 2. Features
+
+**Gameplay:** steer with the arrow keys, collect coins, avoid obstacles and walls, pause and resume, restart, full-screen mode, game-over and game-won screens.
+
+**Difficulty:** the game model supports Easy (borders wrap), Normal and Hard (faster); the main menu currently starts a Normal game.
+
+**Coins**
+
+| Coin | Effect |
+|---|---|
+| Normal (red) | 5 points |
+| Gold | 15 points |
+| Rainbow | Speeds up the game until the next coin is eaten |
+| Blue | Snake passes through borders until the next coin is eaten |
+| Silver | Adds new obstacles (maximum 50 on the board) |
+
+---
+
+## 3. Documentation
+
+### Javadoc
+
+Every class and member in `src/main/java/com/comp2042/` is documented. To browse the generated HTML, open `javadoc-html/index.html` in a browser.
+
+### Class diagram
+
+Generated from the compiled classes, so the members match the final code. It shows inheritance, composition, aggregation, association and dependencies.
+
+![Class diagram](class-diagram/snake-class-diagram.png)
+
+Vector version: `class-diagram/snake-class-diagram.svg`. Source: `class-diagram/snake-class-diagram.puml` (PlantUML).
+
+---
+
+## 4. Project Structure
 
 ```text
-CW2026/
+COMP2042-Snake-Game/
+├── class-diagram/              # UML class diagram (png, svg, puml)
+├── javadoc-html/               # Generated Javadoc (open index.html)
 ├── src/
 │   ├── main/
 │   │   ├── java/com/comp2042/
 │   │   │   ├── Main.java
-|   |   |   ├── MainMenuController.java
-|   |   |   ├── ViewManager.java
+│   │   │   ├── MainMenuController.java
+│   │   │   ├── ViewManager.java
 │   │   │   ├── Game.java
 │   │   │   ├── GameController.java
 │   │   │   ├── GameView.java
@@ -65,65 +125,53 @@ CW2026/
 │   │   │   ├── SilverCoin.java
 │   │   │   ├── Obstacle.java
 │   │   │   └── HighScoreManager.java
-│   │   └── resources/
-│   │       └── resources/views/
-│   └── test/
-│       └── java/com/comp2042/
-│           ├── GameTest.java
-│           ├── ObstacleTest.java
-│           └── HighScoreManagerTest.java
+│   │   └── resources/resources/views/
+│   └── test/java/com/comp2042/
+│       ├── GameTest.java
+│       ├── ObstacleTest.java
+│       └── HighScoreManagerTest.java
 ├── pom.xml
-├── mvnw
-├── mvnw.cmd
-├── README.md
-└── .mvn/
-     ├── maven-wrapper.jar
-     ├── maven-wrapper.properties
-     └── MavenWrapperDownloader.java
+├── mvnw / mvnw.cmd
+└── README.md
 ```
 
-## 6. Requirements
+---
 
-- Java Development Kit (JDK) 21
-- Maven (or use the included Maven Wrapper)
+## 5. Requirements
+
+- JDK 21
+- Maven (or the included Maven Wrapper)
 - A graphical environment that supports JavaFX
 
-## 7. How to Run
-
-Clone the repository:
+## 6. How to Run
 
 ```bash
 git clone https://github.com/gsy611/COMP2042-Snake-Game.git
 cd COMP2042-Snake-Game
-```
-
-Compile the project:
-
-```bash
 ./mvnw clean compile
-```
-
-Run the game:
-
-```bash
 ./mvnw javafx:run
 ```
 
-On Windows, use:
+On Windows use `mvnw.cmd` instead of `./mvnw`.
 
-```powershell
-mvnw.cmd javafx:run
-```
+## 7. Controls
 
-## 8. Running Tests
+| Key | Action |
+|---|---|
+| Arrow keys | Steer (the first press starts the game) |
+| `P` | Pause / resume |
+| `TAB` | Restart |
+| `+` / `=` | Full screen |
+| `-` | Leave full screen |
+| `ESC` | Back to the main menu |
 
-Run the unit tests with:
+## 8. Testing
 
 ```bash
 ./mvnw test
 ```
 
-On Linux systems without a graphical display, JavaFX tests may require a virtual display:
+On Linux without a display, use a virtual display:
 
 ```bash
 xvfb-run -a ./mvnw clean test
@@ -131,19 +179,4 @@ xvfb-run -a ./mvnw clean test
 
 ## 9. High Score Storage
 
-The high score is stored locally at:
-
-```text
-~/.advanced-snake/highscore.txt
-```
-
-The saved record is maintained between game sessions and is not reset when starting a new game.
-
-## 10. Testing
-
-The project includes JUnit 5 tests for:
-
-- Game score and difficulty logic.
-- Obstacle generation and collision-related position checks.
-- High-score loading, saving, and updating.
-
+The high score is stored at `~/.advanced-snake/highscore.txt`. It is kept between sessions and is not reset when a new game starts.
