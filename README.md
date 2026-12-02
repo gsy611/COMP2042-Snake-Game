@@ -177,6 +177,19 @@ On Linux without a display, use a virtual display:
 xvfb-run -a ./mvnw clean test
 ```
 
+Obstacle Limit Test;
+
+```bash
+./mvnw test -Dtest=ObstacleTest#testMaximumObstacleLimit
+```
+
+The chessboard is full Test:
+
+```bash
+./mvnw test -Dtest="ObstacleTest#testMaximumObstacleLimit+testNoAvailablePositionWhenBoardIsFull"
+```
+
+
 ## 9. High Score Storage
 
 The high score is stored at `~/.advanced-snake/highscore.txt`. It is kept between sessions and is not reset when a new game starts.
