@@ -86,7 +86,47 @@ A JavaFX desktop Snake game developed for COMP2042. The project extends the clas
 
 ---
 
-## 3. Documentation
+## 3.Implemented but Not Working Properly
+
+All implemented features have been tested under the available testing conditions. During development, several issues were identified and fixed, including problems with coin generation, obstacle placement, collision handling, game state management, and score calculation.No major known issues remain in the final submission. However, minor unexpected behaviour may still occur in situations that have not been fully tested.
+
+## 4. Features Not Implemented
+
+All planned features and extensions selected for the final submission have been implemented.The difficulty is just increased simply by adding obstacles and raising the speed.
+
+## 5.New Java Classes
+
+| Class | Location | Purpose |
+|---|---|---|
+| `HighScoreManager` | `src/main/java/com/comp2042/HighScoreManager.java` | Manages persistent high score storage by saving and loading the player's highest score across game sessions. |
+
+## 6.Modified Java Classes
+
+| Class | Location | Changes |
+|---|---|---|
+| `BlueCoin` | `src/main/java/com/comp2042/BlueCoin.java` | Improved the implementation of the BlueCoin special effect. |
+| `Coin` | `src/main/java/com/comp2042/Coin.java` | Refactored shared coin properties and image management, and introduced common methods to support polymorphism. |
+| `Game` | `src/main/java/com/comp2042/Game.java` | Improved game logic, score calculation, and game reset handling. |
+| `GameController` | `src/main/java/com/comp2042/GameController.java` | Refactored game control logic, simplified methods, and used polymorphism to handle different coin effects. |
+| `GameView` | `src/main/java/com/comp2042/GameView.java` | Improved snake direction handling and game animation management. |
+| `GoldCoin` | `src/main/java/com/comp2042/GoldCoin.java` | Improved the implementation of GoldCoin behaviour. |
+| `Main` | `src/main/java/com/comp2042/Main
+
+## 7.Unexpected Problems
+
+**Java and JavaFX Version Compatibility**
+
+During development, a Java class file version compatibility issue occurred because the project was configured with incompatible Java and JavaFX versions. This was resolved by aligning the JavaFX dependency with the required Java version.
+
+**Obstacle Generation**
+
+The original random retry approach could potentially run indefinitely when the board had insufficient free cells. This was addressed by improving position validation and limiting obstacle generation to the available board capacity.
+
+**Coin Generation**
+
+The original coin generation logic could enter an infinite retry loop when valid positions were difficult to find. This was resolved by improving position availability checks and preventing invalid generation attempts.
+
+## 8. Documentation
 
 ### Javadoc
 
@@ -102,7 +142,7 @@ Vector version: `class-diagram/snake-class-diagram.svg`. Source: `class-diagram/
 
 ---
 
-## 4. Project Structure
+## 9. Project Structure
 
 ```text
 COMP2042-Snake-Game/
@@ -137,13 +177,13 @@ COMP2042-Snake-Game/
 
 ---
 
-## 5. Requirements
+## 10. Requirements
 
 - JDK 21
 - Maven (or the included Maven Wrapper)
 - A graphical environment that supports JavaFX
 
-## 6. How to Run
+## 11. How to Run
 
 ```bash
 git clone https://github.com/gsy611/COMP2042-Snake-Game.git
@@ -154,7 +194,7 @@ cd COMP2042-Snake-Game
 
 On Windows use `mvnw.cmd` instead of `./mvnw`.
 
-## 7. Controls
+## 12. Controls
 
 | Key | Action |
 |---|---|
@@ -165,7 +205,7 @@ On Windows use `mvnw.cmd` instead of `./mvnw`.
 | `-` | shrink subtitle|
 | `ESC` | Back to the main menu |
 
-## 8. Testing
+## 13. Testing Results
 
 ```bash
 ./mvnw test
@@ -189,6 +229,26 @@ The chessboard is full Test:
 ./mvnw test -Dtest="ObstacleTest#testMaximumObstacleLimit+testNoAvailablePositionWhenBoardIsFull"
 ```
 
+
+A total of 23 JUnit 5 tests were added to verify the correctness of the game logic and newly implemented features.
+
+The tests cover:
+
+- Game scoring, win conditions, and difficulty settings.
+- Obstacle generation, placement, and collision-related conditions.
+- Maximum obstacle limit and prevention of overlapping positions.
+- High score saving, loading, and persistence across sessions.
+- Handling of missing, invalid, and negative high score values.
+
+**Test Execution**
+
+Run the tests using:
+
+```bash
+./mvnw test
+```
+
+All 23 tests passed without failures.
 
 ## 9. High Score Storage
 
