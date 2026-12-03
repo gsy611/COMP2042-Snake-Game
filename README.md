@@ -102,7 +102,7 @@ All planned features and extensions selected for the final submission have been 
 |---|---|---|
 | `HighScoreManager` | `src/main/java/com/comp2042/HighScoreManager.java` | Manages persistent high score storage by saving and loading the player's highest score across game sessions. |
 
-### 6.Modified Java Classes
+## 6.Modified Java Classes
 
 The following existing Java classes were modified to fix bugs, improve code structure, and implement new functionality.
 
@@ -264,6 +264,6 @@ Run the tests using:
 
 All 23 tests passed without failures.
 
-## 9. High Score Storage
+## 14. High Score Storage
 
 The high score is stored at `~/.advanced-snake/highscore.txt`. It is kept between sessions and is not reset when a new game starts.
