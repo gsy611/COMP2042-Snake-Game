@@ -144,11 +144,10 @@ Every class and member in `src/main/java/com/comp2042/` is documented. To browse
 
 ### Class diagram
 
-Generated from the compiled classes, so the members match the final code. It shows inheritance, composition, aggregation, association and dependencies.
 
-![Class diagram](class-diagram/snake-class-diagram.png)
+The class diagram is based on the final code and illustrates the relationships between the project's classes, including inheritance, composition, aggregation, association and dependencies.
 
-Vector version: `class-diagram/snake-class-diagram.svg`. Source: `class-diagram/snake-class-diagram.puml` (PlantUML).
+**Class Diagram:** [View Design.pdf](Design.pdf)
 
 ---
 
