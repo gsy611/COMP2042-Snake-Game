@@ -161,8 +161,8 @@ On Windows use `mvnw.cmd` instead of `./mvnw`.
 | Arrow keys | Steer (the first press starts the game) |
 | `P` | Pause / resume |
 | `TAB` | Restart |
-| `+` / `=` | Full screen |
-| `-` | Leave full screen |
+| `+` | enlarge subtitle |
+| `-` | shrink subtitle|
 | `ESC` | Back to the main menu |
 
 ## 8. Testing
