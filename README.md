@@ -100,17 +100,25 @@ All planned features and extensions selected for the final submission have been 
 |---|---|---|
 | `HighScoreManager` | `src/main/java/com/comp2042/HighScoreManager.java` | Manages persistent high score storage by saving and loading the player's highest score across game sessions. |
 
-## 6.Modified Java Classes
+### 6.Modified Java Classes
+
+The following existing Java classes were modified to fix bugs, improve code structure, and implement new functionality.
 
 | Class | Location | Changes |
 |---|---|---|
-| `BlueCoin` | `src/main/java/com/comp2042/BlueCoin.java` | Improved the implementation of the BlueCoin special effect. |
-| `Coin` | `src/main/java/com/comp2042/Coin.java` | Refactored shared coin properties and image management, and introduced common methods to support polymorphism. |
+| `BlueCoin` | `src/main/java/com/comp2042/BlueCoin.java` | Updated the implementation of the BlueCoin special effect. |
+| `Coin` | `src/main/java/com/comp2042/Coin.java` | Centralised shared coin properties and image management, and introduced common methods to support polymorphism. |
 | `Game` | `src/main/java/com/comp2042/Game.java` | Improved game logic, score calculation, and game reset handling. |
 | `GameController` | `src/main/java/com/comp2042/GameController.java` | Refactored game control logic, simplified methods, and used polymorphism to handle different coin effects. |
 | `GameView` | `src/main/java/com/comp2042/GameView.java` | Improved snake direction handling and game animation management. |
-| `GoldCoin` | `src/main/java/com/comp2042/GoldCoin.java` | Improved the implementation of GoldCoin behaviour. |
-| `Main` | `src/main/java/com/comp2042/Main
+| `GoldCoin` | `src/main/java/com/comp2042/GoldCoin.java` | Updated the implementation of GoldCoin behaviour. |
+| `Main` | `src/main/java/com/comp2042/Main.java` | Updated the JavaFX application entry point. |
+| `MainMenuController` | `src/main/java/com/comp2042/MainMenuController.java` | Updated main menu control and related functionality. |
+| `Obstacle` | `src/main/java/com/comp2042/Obstacle.java` | Improved obstacle generation, coordinate calculation, and position validation to prevent overlapping and infinite generation loops. |
+| `RainbowCoin` | `src/main/java/com/comp2042/RainbowCoin.java` | Fixed RainbowCoin generation and improved its special effect implementation. |
+| `SilverCoin` | `src/main/java/com/comp2042/SilverCoin.java` | Corrected SilverCoin score calculation and improved obstacle-related behaviour. |
+| `Snake` | `src/main/java/com/comp2042/Snake.java` | Improved direction state management, movement logic, and encapsulation. |
+| `ViewManager` | `src/main/java/com/comp2042/ViewManager.java` | Updated view management and JavaFX layout handling. |
 
 ## 7.Unexpected Problems
 
@@ -130,7 +138,7 @@ The original coin generation logic could enter an infinite retry loop when valid
 
 ### Javadoc
 
-Every class and member in `src/main/java/com/comp2042/` is documented. To browse the generated HTML, open `javadoc-html/index.html` in a browser.
+Every class and member in `src/main/java/com/comp2042/` is documented. To browse the generated HTML, open `JavaDoc/index.html` in a browser.
 
 ### Class diagram
 
@@ -147,7 +155,7 @@ Vector version: `class-diagram/snake-class-diagram.svg`. Source: `class-diagram/
 ```text
 COMP2042-Snake-Game/
 ├── class-diagram/              # UML class diagram (png, svg, puml)
-├── javadoc-html/               # Generated Javadoc (open index.html)
+├── Javadoc/               # Generated Javadoc (open index.html)
 ├── src/
 │   ├── main/
 │   │   ├── java/com/comp2042/
@@ -172,7 +180,11 @@ COMP2042-Snake-Game/
 │       └── HighScoreManagerTest.java
 ├── pom.xml
 ├── mvnw / mvnw.cmd
-└── README.md
+├── README.md
+├── Demo.mp4
+├── Design.pdf
+
+
 ```
 
 ---
