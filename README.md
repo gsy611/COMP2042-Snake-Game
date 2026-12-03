@@ -1,5 +1,7 @@
 # Advanced Snake Game
 
+GitHub Repository:https://github.com/gsy611/COMP2042-Snake-Game.git
+
 A JavaFX desktop Snake game developed for COMP2042. The project extends the classic game with special coins, obstacles, difficulty settings and a persistent high score. The coursework focus is software maintenance: **bug fixing, refactoring, testing and documentation**.
 
 ## Contents
